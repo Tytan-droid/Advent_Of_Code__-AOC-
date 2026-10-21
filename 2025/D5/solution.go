@@ -11,17 +11,22 @@ import (
 //go:embed input.txt
 var inputDay string
 
+func inputLines(input string) []string {
+	input = strings.ReplaceAll(input, "\r\n", "\n")
+	return strings.Split(strings.TrimSpace(input), "\n")
+}
+
 func part1(input string) int {
 	var list_tiret = true
-	input = strings.TrimSuffix(input, "\n")
-	var lines = strings.Split(input, "\n")
+	var lines = inputLines(input)
 	var reponse = 0
 	var fresh_d []int
 	var fresh_f []int
 
 	for _, line := range lines {
-		if len(line) == 0 {
+		if strings.TrimSpace(line) == "" {
 			list_tiret = false
+			continue
 		}
 		if list_tiret {
 			var rangel = strings.Split(line, "-")
@@ -45,14 +50,13 @@ func part1(input string) int {
 
 func part2(input string) int {
 	var list_tiret = true
-	input = strings.TrimSuffix(input, "\n")
-	var lines = strings.Split(input, "\n")
+	var lines = inputLines(input)
 	var reponse = 0
 	var fresh_d []int
 	var fresh_f []int
 	var max = 0
 	for _, line := range lines {
-		if len(line) == 0 {
+		if strings.TrimSpace(line) == "" {
 			list_tiret = false
 		}
 		if list_tiret {

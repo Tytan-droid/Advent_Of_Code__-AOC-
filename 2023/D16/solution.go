@@ -44,7 +44,8 @@ func (s state) W() state {
 func nextState(s state, g grid) []state {
 	var c, ok = g[s.p]
 	if !ok {
-		fmt.Println("notok", s)
+		fmt.Println("position hors grille", s)
+		return nil
 	}
 	if s.dir == RIGHT {
 		if c == '.' || c == '-' {
@@ -107,8 +108,12 @@ func nextState(s state, g grid) []state {
 
 }
 
+func inputLines(input string) []string {
+	return strings.Split(strings.TrimSpace(strings.ReplaceAll(input, "\r\n", "\n")), "\n")
+}
+
 func part1(input string, x, y, dir int) int {
-	var lines = strings.Split(input, "\n")
+	var lines = inputLines(input)
 	var grid = make(grid)
 	for j, line := range lines {
 		for i, c := range line {
@@ -154,7 +159,7 @@ func maxi(v1, v2 int) int {
 func part2(input string) int {
 	var max = 0
 	var val = 0
-	var leninput = strings.Split(input, "\n")
+	var leninput = inputLines(input)
 	var y_max = len(leninput)
 	var x_max = len(leninput[0])
 	var y = 0
